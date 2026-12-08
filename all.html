@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery ya Video</title>
+<style>
+  :root{--bg:#0b0b12;--card:#161622;--text:#f4f4f8;--muted:#9d9db3;--a:#ff5f6d;--b:#ffc371}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);min-height:100vh;
+    background:radial-gradient(900px 500px at 10% -10%,#3a1c5e88,transparent),radial-gradient(800px 500px at 100% 0,#5e1c3a77,transparent),var(--bg)}
+  header{text-align:center;padding:64px 16px 36px}
+  h1{font-size:clamp(2.2rem,7vw,4rem);letter-spacing:-.03em;background:linear-gradient(90deg,var(--a),var(--b));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  header p{color:var(--muted);margin-top:10px}
+  main{max-width:1200px;margin:auto;padding:0 16px 48px;display:grid;gap:22px;
+    grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+  .card{background:var(--card);border:1px solid #ffffff14;border-radius:18px;overflow:hidden;cursor:pointer;color:inherit;
+    font:inherit;text-align:left;transition:transform .25s,box-shadow .25s,border-color .25s}
+  .card:hover,.card:focus-visible{transform:translateY(-6px);box-shadow:0 18px 40px #ff5f6d33;border-color:var(--a);outline:none}
+  .thumb{position:relative;display:block;aspect-ratio:16/9;background:linear-gradient(135deg,#23233a,#12121c)}
+  .thumb video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+  .play{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--a),var(--b));transition:transform .25s,opacity .25s}
+  .play::after{content:"";border-left:17px solid #fff;border-block:11px solid transparent;margin-left:5px}
+  .card:hover .play{transform:scale(1.12);opacity:.85}
+  .time{position:absolute;right:10px;bottom:10px;background:#000b;padding:3px 8px;border-radius:6px;font-size:.8rem}
+  .time:empty{display:none}
+  .title{display:block;padding:14px 16px;font-weight:600}
+  footer{text-align:center;color:var(--muted);padding:24px;font-size:.9rem}
+  dialog{margin:auto;border:0;border-radius:18px;background:var(--card);color:var(--text);width:min(960px,94vw);max-height:94vh;overflow:hidden}
+  dialog::backdrop{background:#000d;backdrop-filter:blur(8px)}
+  dialog video{display:block;width:100%;max-height:72vh;background:#000}
+  .bar{display:flex;align-items:center;gap:8px;padding:12px}
+  .bar strong{flex:1;min-width:0}
+  .bar button{background:#ffffff14;color:var(--text);border:0;border-radius:10px;min-width:44px;height:44px;font-size:1.2rem;cursor:pointer}
+  .bar button:hover{background:var(--a)}
+  #error{display:none;padding:0 14px 14px;color:var(--b)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Gallery ya Video</h1>
+  <p>Bofya video yoyote kuitazama</p>
+</header>
+
+<main id="gallery"></main>
+<footer>© <span id="year"></span> Gallery Yangu</footer>
+
+<dialog id="player" aria-labelledby="now">
+  <video id="screen" controls playsinline></video>
+  <p id="error">Video imeshindwa kufunguka. Hakikisha jina la faili na mahali lilipo.</p>
+  <div class="bar">
+    <strong id="now"></strong>
+    <button id="prev" aria-label="Video iliyotangulia">‹</button>
+    <button id="next" aria-label="Video inayofuata">›</button>
+    <button id="close" aria-label="Funga">✕</button>
+  </div>
+</dialog>
+
+<script>
+// BADILISHA MAJINA YA VIDEO HAPA (title) ukipenda
+const videos = Array.from({length:10}, (_, i) => {
+  const n = String(i + 1).padStart(2, "0");
+  return { file: `video${n}.mp4`, title: `Video ${n}` };
+});
+
+const $ = id => document.getElementById(id);
+const gallery = $("gallery"), player = $("player"), screen = $("screen");
+let current = 0;
+
+// Pakia picha ya mwanzo ya video pale tu inapokaribia kuonekana
+const observer = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.preload = "metadata";
+  e.target.src = e.target.dataset.src + "#t=0.5";
+  observer.unobserve(e.target);
+}), { rootMargin: "200px" });
+
+videos.forEach((v, i) => {
+  const card = document.createElement("button");
+  card.className = "card";
+  card.innerHTML = `<span class="thumb"><video muted playsinline preload="none" data-src="${v.file}"></video>
+    <span class="play"></span><span class="time"></span></span><span class="title"></span>`;
+  card.querySelector(".title").textContent = v.title;
+  const thumb = card.querySelector("video");
+  thumb.addEventListener("loadedmetadata", () => {
+    const s = Math.floor(thumb.duration);
+    card.querySelector(".time").textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  });
+  card.addEventListener("click", () => open(i));
+  gallery.append(card);
+  observer.observe(thumb);
+});
+
+function open(i) {
+  current = (i + videos.length) % videos.length;
+  $("error").style.display = "none";
+  $("now").textContent = videos[current].title;
+  screen.src = videos[current].file;
+  if (!player.open) player.showModal();
+  screen.play().catch(() => {});
+}
+
+screen.addEventListener("error", () => { if (player.open) $("error").style.display = "block"; });
+screen.addEventListener("ended", () => open(current + 1));
+$("prev").onclick = () => open(current - 1);
+$("next").onclick = () => open(current + 1);
+$("close").onclick = () => player.close();
+player.addEventListener("click", e => { if (e.target === player) player.close(); });
+player.addEventListener("close", () => screen.pause());
+document.addEventListener("keydown", e => {
+  if (!player.open || e.target === screen) return;
+  if (e.key === "ArrowLeft") open(current - 1);
+  if (e.key === "ArrowRight") open(current + 1);
+});
+$("year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
