@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Video Zangu</title>
+<style>
+:root{--head:#fff;--htxt:#111b21;--hsub:#667781;--line:#e9edef;--bg:#efe6dc;--in:#fff;--txt:#111b21;--sub:#667781;--green:#1fa855;--pill:#fff;--quote:#f5f3f1;--chip:#f0f2f5;--stroke:%23a08a6c}
+@media(prefers-color-scheme:dark){:root{--head:#111b21;--htxt:#e9edef;--hsub:#8696a0;--line:#222d34;--bg:#0b141a;--in:#202c33;--txt:#e9edef;--sub:#8696a0;--pill:#202c33;--quote:#1a252c;--chip:#202c33;--stroke:%23ffffff}}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:Roboto,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;background:#d1d7db;color:var(--txt);display:flex;justify-content:center}
+.app{width:100%;max-width:520px;height:100%;display:flex;flex-direction:column;background:var(--bg);position:relative;overflow:hidden}
+svg{display:block;fill:currentColor}
+header{background:var(--head);color:var(--htxt);display:flex;align-items:center;gap:6px;padding:8px 6px 8px 6px;padding-top:calc(8px + env(safe-area-inset-top,0px));flex:none}
+.ib{background:none;border:0;color:inherit;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;cursor:pointer;flex:none}
+.avatar{width:44px;height:44px;border-radius:50%;flex:none;overflow:hidden;background:linear-gradient(135deg,#2e7d6b,#e0a339 55%,#c0392b);display:grid;place-items:center;color:#fff}
+.avatar{position:relative}
+.avatar svg{width:26px;height:26px}
+.avatar img,.av img,.vav img,.gav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.who{flex:1;min-width:0;padding-left:6px}
+.who b{display:block;font-size:19px;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.25}
+.who small{font-size:14px;color:var(--hsub);display:block}
+.pin{background:var(--head);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:10px 14px;flex:none;color:var(--htxt)}
+.pin i{width:38px;height:38px;border-radius:9px;background:var(--chip);display:grid;place-items:center;flex:none;color:#54656f}
+.pin span{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chat{flex:1;overflow-y:auto;padding:10px 8px 84px;background-color:var(--bg);
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160' fill='none' stroke='var(--stroke)' stroke-opacity='.22' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><circle cx='24' cy='26' r='9'/><circle cx='21' cy='24' r='1' /><circle cx='27' cy='24' r='1'/><path d='M20 30q4 3 8 0'/><path d='M78 14l10 18H68zM74 26h8'/><path d='M120 20c5-8 16-3 11 6l-11 11-11-11c-5-9 6-14 11-6z'/><rect x='18' y='74' width='20' height='14' rx='3'/><path d='M24 74l2-4h6l2 4'/><circle cx='28' cy='81' r='4'/><path d='M80 70c8 0 12 6 12 12s-5 12-12 12-12-6-12-12 4-12 12-12zM74 78l12 8'/><path d='M126 68l5 10 11 2-8 8 2 11-10-6-10 6 2-11-8-8 11-2z'/><path d='M22 128q8-14 16 0t16 0'/><path d='M82 124h28M96 114v20'/><path d='M126 124a10 10 0 1020 0 10 10 0 10-20 0zM136 118v6l4 3'/></svg>");
+ background-size:160px}
+.chip{display:table;margin:10px auto;font-size:15px;background:var(--pill);color:var(--txt);padding:9px 22px;border-radius:20px;box-shadow:0 1px 1px rgba(11,20,26,.1)}
+.row{display:flex;align-items:flex-end;gap:6px;margin:0 0 9px}
+.av{width:36px;height:36px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:500;overflow:hidden;position:relative;margin-bottom:2px}
+.bubble{background:var(--in);border-radius:4px 18px 18px 18px;padding:6px 6px 7px;box-shadow:0 1px 1px rgba(11,20,26,.1);width:78%;max-width:350px;position:relative;min-width:0}
+.hd{display:flex;justify-content:space-between;gap:10px;padding:2px 8px 4px;font-size:15px;align-items:baseline}
+.hd b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd span{color:var(--sub);font-size:14px;white-space:nowrap}
+.quote{margin:0 0 5px;background:var(--quote);border-radius:12px;padding:6px 10px 7px 12px;border-left:4px solid;font-size:15px;color:var(--sub);position:relative}
+.quote .qh{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.quote .qh b{font-weight:500}.quote .qh span{font-size:14px}
+.vid{position:relative;border-radius:12px;overflow:hidden;background:#222;cursor:pointer;width:100%;aspect-ratio:3/4}
+.vid video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.vid::after{content:"";position:absolute;inset:auto 0 0 0;height:50px;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.dur{position:absolute;left:9px;bottom:7px;color:#fff;font-size:13px;display:flex;gap:5px;align-items:center;z-index:1}
+.dur svg{width:16px;height:16px}
+.vt{position:absolute;right:10px;bottom:7px;color:#fff;font-size:12.5px;z-index:1}
+.lock{position:absolute;top:9px;right:9px;z-index:1;background:rgba(0,0,0,.5);color:#fff;font-size:12px;padding:4px 10px 4px 8px;border-radius:14px;display:flex;gap:5px;align-items:center}
+.lock svg{width:13px;height:13px}
+.bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.3);z-index:2}
+.bar i{display:block;height:100%;width:0;background:#fff}
+.cap{padding:6px 8px 16px;font-size:16.5px;line-height:1.3;word-wrap:break-word}
+.ct{font-size:12.5px;color:var(--sub);text-align:right;padding:0 8px;margin-top:-14px}
+.fab{position:absolute;right:12px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;background:var(--pill);color:#54656f;display:none;place-items:center;box-shadow:0 1px 4px rgba(11,20,26,.3);border:0;z-index:4;cursor:pointer}
+.fab.on{display:grid}
+.compose{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:8px;padding:8px 10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;background:linear-gradient(transparent,var(--bg) 40%)}
+.field{flex:1;background:var(--in);border-radius:28px;height:54px;display:flex;align-items:center;gap:10px;padding:0 16px;color:var(--sub);font-size:19px;box-shadow:0 1px 2px rgba(11,20,26,.12);cursor:pointer}
+.field span{flex:1}
+.field svg{color:#54656f}
+.mic{width:54px;height:54px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;border:0;box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer;flex:none}
+/* modal */
+.modal{position:absolute;inset:0;background:rgba(11,20,26,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.modal.on{display:flex}
+.card{background:var(--in);border-radius:18px;padding:22px 20px;width:100%;max-width:340px}
+.card h2{font-size:20px;font-weight:500;margin-bottom:4px}
+.card p{font-size:14px;color:var(--sub);margin-bottom:14px;line-height:1.4}
+.card input{width:100%;padding:12px 4px;border:0;border-bottom:2px solid var(--green);background:transparent;color:var(--txt);font-size:16px;margin-bottom:12px;outline:none}
+.card button.main{width:100%;background:var(--green);color:#fff;border:0;border-radius:24px;padding:13px;font-size:16px;font-weight:500;cursor:pointer;margin-top:4px}
+.card .alt{display:block;text-align:center;margin-top:12px;font-size:14px;color:var(--green);cursor:pointer;background:none;border:0;width:100%}
+.err{color:#e53935;font-size:13px;min-height:18px;margin-bottom:4px}
+.x{float:right;background:none;border:0;color:var(--sub);font-size:24px;cursor:pointer;line-height:1}
+/* viewer */
+#viewer{position:absolute;inset:0;background:#000;z-index:10;display:none;flex-direction:column}
+#viewer.on{display:flex}
+.vbar{display:flex;align-items:center;gap:6px;color:#fff;padding:6px;padding-top:calc(6px + env(safe-area-inset-top,0px));background:linear-gradient(rgba(0,0,0,.7),transparent);position:absolute;top:0;left:0;right:0;z-index:2}
+.vav,.gav{width:38px;height:38px;border-radius:50%;flex:none;overflow:hidden;position:relative;display:grid;place-items:center;color:#fff;font-weight:500;font-size:16px}
+.vbar b{font-weight:500;font-size:16px;display:block}
+/* orodha ya makundi */
+.glist{margin:16px 0 6px;background:var(--in);border-radius:14px;box-shadow:0 1px 1px rgba(11,20,26,.1);overflow:hidden}
+.glist h3{font-size:15px;font-weight:500;color:var(--green);padding:14px 16px 6px}
+.g{display:flex;align-items:center;gap:13px;padding:10px 16px;cursor:pointer}
+.g:active{background:var(--chip)}
+.gav{width:50px;height:50px;font-size:22px}
+.gb{flex:1;min-width:0;border-bottom:1px solid var(--line);padding-bottom:10px}
+.g:last-child .gb{border-bottom:0;padding-bottom:0}
+.g1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.g1 b{font-weight:500;font-size:16.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g1 span{font-size:12.5px;color:var(--sub);flex:none}
+.g1 span.new{color:var(--green)}
+.g2{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px}
+.g2 p{font-size:14.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g2 p em{font-style:normal;color:var(--txt);opacity:.75}
+.badge{background:var(--green);color:#fff;font-size:12px;font-weight:500;min-width:20px;height:20px;border-radius:10px;padding:0 6px;display:grid;place-items:center;flex:none}.vbar small{font-size:12.5px;opacity:.8}
+#player{flex:1;width:100%;min-height:0;background:#000}
+.nav{position:absolute;bottom:80px;left:0;right:0;display:flex;justify-content:space-between;padding:0 12px;pointer-events:none;z-index:2}
+.nav button{pointer-events:auto;background:rgba(255,255,255,.18);border:0;color:#fff;width:42px;height:42px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.nav button:disabled{opacity:.25}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+ <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 11H7.8l5.6-5.6L12 4l-8 8 8 8 1.4-1.4L7.8 13H20z"/></symbol>
+ <symbol id="i-vchat" viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm0 2a8 8 0 11-4.1 14.9l-.3-.2-2.5.7.7-2.4-.2-.3A8 8 0 0112 4zM9 8.5v7h1.6v-7zm4.2 1.5v4h1.6v-4zM6.2 10.5v3h1.5v-3zm9.9-.5v4h1.5v-4z" fill-rule="evenodd"/></symbol>
+ <symbol id="i-more" viewBox="0 0 24 24"><path d="M12 7a2 2 0 100-4 2 2 0 000 4zm0 2a2 2 0 100 4 2 2 0 000-4zm0 6a2 2 0 100 4 2 2 0 000-4z"/></symbol>
+ <symbol id="i-vid" viewBox="0 0 24 24"><path d="M17 10.5V7a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h12a1 1 0 001-1v-3.5l4 4v-11z"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><path d="M18 8h-1V6a5 5 0 00-10 0v2H6a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V10a2 2 0 00-2-2zM9 6a3 3 0 016 0v2H9z"/></symbol>
+ <symbol id="i-people" viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zm0 2c-3.3 0-8 1.7-8 5v1h16v-1c0-3.3-4.7-5-8-5z"/></symbol>
+ <symbol id="i-next" viewBox="0 0 24 24"><path d="M8.6 5.4L10 4l8 8-8 8-1.4-1.4L15.2 12z"/></symbol>
+ <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15.4 5.4L14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M16 9V4h1V2H7v2h1v5c0 1.7-1.3 3-3 3v2h6v7h2v-7h6v-2c-1.7 0-3-1.3-3-3zm-6.5 3c.9-.8 1.5-2 1.5-3V4h2v5c0 1 .6 2.2 1.5 3z"/></symbol>
+ <symbol id="i-sticker" viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-10 10 10 10 0 0010 10c1 0 1.6-.2 2.3-.6 3.4-2 7.7-6.3 7.7-9.4A10 10 0 0012 2zm0 2a8 8 0 018 8h-3c-2.8 0-5 2.2-5 5v3a8 8 0 01-8-8 8 8 0 018-8zM8.5 9a1.3 1.3 0 100 2.6 1.3 1.3 0 000-2.6zm7 0a1.3 1.3 0 100 2.6 1.3 1.3 0 000-2.6zM8 14.2c1 1.6 2.4 2.3 4 2.3l.2-2c-.9 0-1.6-.4-2.2-1.3z"/></symbol>
+ <symbol id="i-clip" viewBox="0 0 24 24"><path d="M16.5 6v11.5a4 4 0 01-8 0V5a2.5 2.5 0 015 0v10.5a1 1 0 01-2 0V6H10v9.5a2.5 2.5 0 005 0V5a4 4 0 00-8 0v12.5a5.5 5.5 0 0011 0V6z"/></symbol>
+ <symbol id="i-cam" viewBox="0 0 24 24"><path d="M9 3L7.2 5H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V7a2 2 0 00-2-2h-3.2L15 3zm3 5a5 5 0 110 10 5 5 0 010-10zm0 2a3 3 0 100 6 3 3 0 000-6z"/></symbol>
+ <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 14a3 3 0 003-3V5a3 3 0 00-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.9V21h2v-3.1A7 7 0 0019 11z"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M7.4 6.6L6 8l6 6 6-6-1.4-1.4L12 11.2zm0 6L6 14l6 6 6-6-1.4-1.4L12 17.2z"/></symbol>
+</defs></svg>
+
+<div class="app">
+ <header>
+  <button class="ib" aria-label="Rudi"><svg width="26" height="26"><use href="#i-back"/></svg></button>
+  <div class="avatar" id="gav"><svg viewBox="0 0 24 24"><use href="#i-people"/></svg></div>
+  <div class="who"><b id="gname"></b><small id="gsub"></small></div>
+  <button class="ib" aria-label="Mazungumzo ya sauti"><svg width="28" height="28"><use href="#i-vchat"/></svg></button>
+  <button class="ib" id="menu" aria-label="Zaidi"><svg width="26" height="26"><use href="#i-more"/></svg></button>
+ </header>
+ <div class="pin"><i><svg width="22" height="22"><use href="#i-pin"/></svg></i><span id="pintxt"></span></div>
+
+ <div id="chat"></div>
+ <button class="fab" id="fab" aria-label="Chini"><svg width="26" height="26"><use href="#i-down"/></svg></button>
+
+ <div class="compose" id="compose">
+  <div class="field"><svg width="28" height="28"><use href="#i-sticker"/></svg><span>Ujumbe</span><svg width="26" height="26"><use href="#i-clip"/></svg><svg width="26" height="26"><use href="#i-cam"/></svg></div>
+  <button class="mic" aria-label="Ingia"><svg width="26" height="26"><use href="#i-mic"/></svg></button>
+ </div>
+
+ <div class="modal" id="modal">
+  <div class="card">
+   <button class="x" id="mx" aria-label="Funga">×</button>
+   <h2 id="mt">Ingia</h2>
+   <p>Ingia ili kujiunga na makundi na kutuma ujumbe.</p>
+   <input id="em" type="email" placeholder="Barua pepe" autocomplete="email">
+   <input id="pw" type="password" placeholder="Nenosiri" autocomplete="current-password">
+   <div class="err" id="err"></div>
+   <button class="main" id="go">Ingia</button>
+   <button class="alt" id="sw">Huna akaunti? Jisajili</button>
+  </div>
+ </div>
+
+ <div id="viewer">
+  <div class="vbar"><button class="ib" id="close" aria-label="Funga" style="color:#fff"><svg width="24" height="24"><use href="#i-back"/></svg></button><div class="vav" id="vav"></div><div><b id="vn"></b><small id="vc"></small></div></div>
+  <video id="player" controls playsinline></video>
+  <div class="nav"><button id="prev" aria-label="Iliyotangulia"><svg width="24" height="24"><use href="#i-prev"/></svg></button><button id="next" aria-label="Inayofuata"><svg width="24" height="24"><use href="#i-next"/></svg></button></div>
+ </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script>
+/* ====== HARIRI HAPA ====== */
+const FIREBASE_CONFIG = {
+  // Bandika config ya Firebase yako hapa:
+  // apiKey:"", authDomain:"", projectId:"", appId:""
+};
+const GROUP = { name:"Wakubwa tu- ♥️ 18+", online:"8 online", pinned:"Group la Video za Kutombana ♥️😄🤙", avatar:"1.jpg" /* picha ya profile ya group (juu) */ };
+/* Watumaji: rangi ya jina, namba, picha ya profile (avatar). Ikikosekana, herufi ya kwanza inaonekana */
+const PEOPLE = [
+ {name:"~ NATURE🍂",       phone:"+255 615 381 771", color:"#b5651d", bg:"#3b4a8a", avatar:"picha02.jpg"},
+ {name:"~ Dee smart 🤓",   phone:"+255 770 967 356", color:"#1d8a4a", bg:"#7a8793", avatar:"picha03.jpg"},
+ {name:"~ watukibao29",    phone:"+255 617 668 308", color:"#1d8a4a", bg:"#c0623b", avatar:"picha04.jpg"},
+ {name:"~ Asha",           phone:"+255 742 220 118", color:"#8e44ad", bg:"#d6428c", avatar:"picha05.jpg"},
+ {name:"~ 🌹",             phone:"+255 703 114 341", color:"#c0392b", bg:"#222",    avatar:"picha06.jpg"},
+ {name:"~ Zawadi",         phone:"+255 700 000 007", color:"#2f6fb3", bg:"#2f6fb3", avatar:"picha07.jpg"},
+ {name:"~ Baraka",         phone:"+255 700 000 008", color:"#b5651d", bg:"#6d4c41", avatar:"picha08.jpg"},
+ {name:"~ Mwanaisha",      phone:"+255 700 000 009", color:"#d6428c", bg:"#d6428c", avatar:"picha09.jpg"},
+ {name:"~ Kelvin",         phone:"+255 700 000 010", color:"#1d8a4a", bg:"#2e7d6b", avatar:"picha10.jpg"},
+ {name:"~ Neema",          phone:"+255 700 000 011", color:"#8e44ad", bg:"#8e44ad", avatar:"picha11.jpg"},
+ {name:"~ Rajab",          phone:"+255 700 000 012", color:"#c0392b", bg:"#5d6d7e", avatar:"picha12.jpg"}
+];
+/* Makundi 6 chini ya video: avatar = picha ya profile ya kundi (ikikosekana, emoji inaonekana) */
+const GROUPS = [
+ {name:"Dar💗 connection",                       who:"Juma",   msg:"Tuma vitu  🙌",     time:"13:02", n:12, bg:"#d6428c", avatar:"picha07.jpg", ic:"💗"},
+ {name:"Mishangazi",                             who:"Mama",   msg:"Anataka Kijana Wa Kumdinya? 😂",   time:"12:48", n:3,  bg:"#c0392b", avatar:"picha08.jpg", ic:"😄"},
+ {name:"Wakubwa tu ♥️",                          who:"Baraka", msg:"Mentioned you..",      time:"12:15", n:27, bg:"#2f6fb3", avatar:"picha09.jpg", ic:"♥️"},
+ {name:"Hairuhusiwi chini ya umri miaka 18",     who:"Neema",  msg:"Tuma Connection Ya Shee🤣",      time:"11:30", n:0,  bg:"#5d6d7e", avatar:"picha10.jpg", ic:"🔒"},
+ {name:"♥️💗Nyama nyama",                        who:"Hamisi", msg:"Inatisha Tupumzishe😂😂 😋",         time:"Jana",  n:5,  bg:"#e0a339", avatar:"picha11.jpg", ic:"💗"},
+ {name:"Mwagia♥️ndani",                            who:"Mjumbe", msg:"mmh hii noma",            time:"Jana",  n:0,  bg:"#8e44ad", avatar:"picha12.jpg", ic:"♥️"}
+];
+const VIDEOS = [
+ {file:"video01.mp4"},
+ {file:"video02.mp4"},
+ {file:"video03.mp4"},
+ {file:"video04.mp4"},
+ {file:"video05.mp4"},
+ {file:"video06.mp4"},
+ {file:"video07.mp4"},
+ {file:"video08.mp4"},
+ {file:"video09.mp4"},
+ {file:"video10.mp4"}
+];
+/* ========================= */
+const $ = id => document.getElementById(id);
+$("gname").textContent=GROUP.name; $("gsub").textContent=GROUP.online; $("pintxt").textContent=GROUP.pinned;
+const photo=(src,box)=>{ if(!src) return; const im=new Image(); im.alt=""; im.onload=()=>box.appendChild(im); im.src=src; };
+photo(GROUP.avatar,$("gav"));
+let user=null;
+
+/* Auth */
+const hasFb=!!FIREBASE_CONFIG.apiKey; let auth=null;
+if(hasFb){ firebase.initializeApp(FIREBASE_CONFIG); auth=firebase.auth(); auth.onAuthStateChanged(u=>{user=u;}); }
+let signup=false;
+const LOGIN_PAGE="login.html";
+const showModal=()=>{ location.href=LOGIN_PAGE; };
+$("compose").onclick=()=>{ if(!user) showModal(); };
+$("mx").onclick=()=>$("modal").classList.remove("on");
+$("sw").onclick=()=>{ signup=!signup; $("mt").textContent=$("go").textContent=signup?"Jisajili":"Ingia";
+  $("sw").textContent=signup?"Una akaunti? Ingia":"Huna akaunti? Jisajili"; };
+$("go").onclick=async()=>{
+  if(!hasFb){ $("err").textContent="Firebase bado haijawekwa kwenye msimbo (FIREBASE_CONFIG)."; return; }
+  try{ const e=$("em").value.trim(),p=$("pw").value;
+    if(signup) await auth.createUserWithEmailAndPassword(e,p); else await auth.signInWithEmailAndPassword(e,p);
+    $("modal").classList.remove("on");
+  }catch(x){ $("err").textContent=({"auth/invalid-credential":"Barua pepe au nenosiri si sahihi.","auth/email-already-in-use":"Barua pepe hii tayari imesajiliwa.","auth/weak-password":"Nenosiri liwe na angalau herufi 6.","auth/invalid-email":"Barua pepe si sahihi."})[x.code]||"Imeshindikana. Jaribu tena."; }
+};
+$("menu").onclick=()=>{ if(user){ if(confirm("Toka kwenye akaunti?")) auth.signOut(); } else showModal(); };
+
+/* Chat */
+const chat=$("chat");
+const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"";
+const clock=i=>{const t=12*60+34+i*6;return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");};
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
+chat.insertAdjacentHTML("beforeend",'<div class="chip">'+VIDEOS.length+' ujumbe ambao hujasoma</div>');
+const vids=[];
+const initial=P=>Array.from(P.name.replace(/^~\s*/,"").toUpperCase())[0]||"?";
+VIDEOS.forEach((v,i)=>{
+  const P=PEOPLE[i%PEOPLE.length];
+  const row=document.createElement("div"); row.className="row";
+  row.innerHTML='<div class="av" style="background-color:'+P.bg+'">'+esc(initial(P))+'</div>'+
+  '<div class="bubble">'+
+   '<div class="hd"><b style="color:'+P.color+'">'+esc(P.name)+'</b><span>'+P.phone+'</span></div>'+
+   '<div class="vid" role="button" tabindex="0" aria-label="Fungua '+v.file+'">'+
+    '<video src="'+v.file+'" muted loop playsinline preload="metadata"></video>'+
+    '<div class="bar"><i></i></div></div>'+
+  '</div>';
+  photo(P.avatar,row.querySelector(".av"));
+  const box=row.querySelector(".vid"),vd=row.querySelector("video"),bar=row.querySelector(".bar i");
+  vd.addEventListener("loadedmetadata",()=>{ if(vd.videoWidth>vd.videoHeight) box.style.aspectRatio="16/10"; });
+  vd.addEventListener("timeupdate",()=>{ if(vd.duration) bar.style.width=(vd.currentTime/vd.duration*100)+"%"; });
+  const open=()=>openViewer(i);
+  box.onclick=open; box.onkeydown=e=>{ if(e.key==="Enter") open(); };
+  chat.appendChild(row); vids.push(vd);
+});
+/* Orodha ya makundi chini ya video */
+const gl=document.createElement("div"); gl.className="glist";
+gl.innerHTML='<h3>Makundi mengine</h3>'+GROUPS.map((g,k)=>
+ '<div class="g" role="button" tabindex="0" data-k="'+k+'"><div class="gav" style="background-color:'+g.bg+'">'+esc(g.ic||Array.from(g.name)[0])+'</div>'+
+ '<div class="gb"><div class="g1"><b>'+esc(g.name)+'</b><span'+(g.n?' class="new"':'')+'>'+g.time+'</span></div>'+
+ '<div class="g2"><p><em>'+esc(g.who)+':</em> '+esc(g.msg)+'</p>'+(g.n?'<span class="badge">'+g.n+'</span>':'')+'</div></div></div>').join("");
+chat.appendChild(gl);
+gl.querySelectorAll(".g").forEach(el=>{
+  const g=GROUPS[el.dataset.k]; photo(g.avatar,el.querySelector(".gav"));
+  el.onclick=()=>{ if(!user) showModal(); };
+  el.onkeydown=e=>{ if(e.key==="Enter") el.click(); };
+});
+/* Nafasi ya "mwisho wa video" (juu ya orodha ya makundi) */
+const endPos=()=>Math.max(0,gl.offsetTop-chat.clientHeight+16);
+chat.scrollTop=endPos();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{ const vd=e.target; if(e.isIntersecting){vd.muted=true;vd.play().catch(()=>{});} else vd.pause(); }),{root:chat,threshold:.4});
+vids.forEach(v=>io.observe(v));
+
+const fab=$("fab");
+const upd=()=>fab.classList.toggle("on",endPos()-chat.scrollTop>200);
+chat.addEventListener("scroll",upd); upd();
+fab.onclick=()=>chat.scrollTo({top:endPos(),behavior:"smooth"});
+
+/* Sehemu zote zisizo video -> ukurasa wa login */
+document.addEventListener("click",e=>{
+  if(user) return;
+  if(e.target.closest(".vid,#viewer,#fab,.modal")) return;
+  showModal();
+});
+
+/* Viewer */
+const viewer=$("viewer"),player=$("player"),prev=$("prev"),next=$("next"); let cur=0;
+function openViewer(i){
+  cur=i; player.src=VIDEOS[i].file;
+  const P=PEOPLE[i%PEOPLE.length];
+  $("vn").textContent=P.name.replace(/^~\s*/,""); $("vc").textContent=(i+1)+" kati ya "+VIDEOS.length;
+  const va=$("vav"); va.style.backgroundColor=P.bg; va.textContent=initial(P); photo(P.avatar,va);
+  prev.disabled=i===0; next.disabled=i===VIDEOS.length-1;
+  viewer.classList.add("on"); vids.forEach(v=>v.pause()); player.play().catch(()=>{});
+}
+function closeViewer(){ player.pause(); player.removeAttribute("src"); player.load(); viewer.classList.remove("on"); upd(); chat.dispatchEvent(new Event("scroll")); vids.forEach(v=>v.play().catch(()=>{})); }
+$("close").onclick=closeViewer;
+prev.onclick=()=>cur>0&&openViewer(cur-1);
+next.onclick=()=>cur<VIDEOS.length-1&&openViewer(cur+1);
+player.addEventListener("ended",()=>{ if(cur<VIDEOS.length-1) openViewer(cur+1); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ if(viewer.classList.contains("on")) closeViewer(); $("modal").classList.remove("on"); }});
+</script>
+</body>
+</html>
